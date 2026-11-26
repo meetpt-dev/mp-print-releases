@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeetPoint Print – download</title>
+<meta name="description" content="Download MeetPoint Print, the badge print station app for MeetPoint events (Windows and macOS).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Nunito-400.ttf") format("truetype"); }
+  @font-face { font-family: "Nunito"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Nunito-600.ttf") format("truetype"); }
+  @font-face { font-family: "Nunito"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Nunito-700.ttf") format("truetype"); }
+
+  :root {
+    --navy: #003861;
+    --navy-hover: #0a4b7c;
+    --navy-light: #e0f1ff;
+    --cyan: #008e9c;
+    --cyan-light: #d9f3f4;
+    --text: #3d3d45;
+    --grey: #7d7d7d;
+    --border: #d1cccc;
+    --border-soft: #e6e3e3;
+    --page: #f5f5f5;
+    --surface: #ffffff;
+    --warn-text: #b33500;
+    --warn-bg: #fff3ee;
+    --on-navy-muted: #b9ccdb;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 400 16px/1.55 "Nunito", "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--cyan); }
+  header { background: var(--navy); }
+  header .bar { max-width: 960px; margin: 0 auto; padding: 18px 16px; display: flex; align-items: center; gap: 16px; }
+  header img { height: 30px; width: auto; display: block; }
+  header .tag { color: var(--on-navy-muted); font-size: 14px; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { color: var(--navy); font-size: 32px; line-height: 1.2; margin: 8px 0 8px; font-weight: 700; }
+  h2 { color: var(--navy); font-size: 20px; margin: 0 0 12px; font-weight: 700; }
+  h3 { color: var(--navy); font-size: 16px; margin: 0 0 6px; font-weight: 700; }
+  .lead { font-size: 18px; margin: 0 0 20px; max-width: 46em; }
+  .card { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 10px; padding: 24px; margin: 0 0 20px; }
+  .meta { color: var(--grey); font-size: 14px; margin: 0 0 16px; }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .badge { display: inline-block; padding: 1px 10px; border-radius: 10px; background: var(--cyan-light); color: #00727d; font-size: 12px; font-weight: 700; vertical-align: middle; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+  .dl { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .btn { display: inline-block; padding: 12px 28px; border-radius: 22px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font: 700 16px/1.2 "Nunito", Arial, sans-serif; text-decoration: none; text-align: center; cursor: pointer; }
+  .btn:hover, .btn:focus-visible { background: var(--navy-hover); border-color: var(--navy-hover); }
+  .btn.secondary { background: var(--surface); color: var(--navy); }
+  .btn.secondary:hover, .btn.secondary:focus-visible { background: var(--navy-light); }
+  .btn.small { padding: 5px 14px; font-size: 13px; border-radius: 16px; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  .sub { font-size: 13px; color: var(--grey); }
+  .others { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-soft); }
+  .others h3 { color: var(--grey); font-weight: 600; font-size: 14px; }
+  .notice { background: var(--warn-bg); border: 1px solid var(--warn-text); color: var(--warn-text); border-radius: 6px; padding: 12px 16px; margin: 0 0 20px; }
+  .notice strong { display: block; margin-bottom: 2px; }
+  .notice p { margin: 4px 0 0; }
+  .error { background: var(--warn-bg); color: var(--warn-text); border-radius: 6px; padding: 12px 16px; margin: 0 0 16px; }
+  details { border-top: 1px solid var(--border-soft); padding: 12px 0; }
+  details:first-of-type { border-top: 0; }
+  summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+  details ol { margin: 10px 0 0; padding-left: 22px; }
+  details li { margin: 4px 0; }
+  code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--page); padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  .cmd { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .cmd code { flex: 1 1 260px; padding: 8px 10px; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 16px 40px; color: var(--grey); font-size: 14px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    h1 { font-size: 26px; }
+    .card { padding: 18px 16px; }
+    .buttons, .dl { width: 100%; }
+    .btn { width: 100%; }
+    .btn.small { width: auto; }
+  }
+</style>
+</head>
+<body>
+<script>
+  // ---- configuration ---------------------------------------------------------------------------------------------------
+  const CHANNEL = "beta";     // "beta" while the builds are unsigned and for testing; "stable" after signing
+  const UNSIGNED = true;      // show the "unsigned build" notice and the first-open steps (set to false once the builds are signed)
+  const REPO = "meetpt-dev/mp-print-releases";
+  const SIGN_IN_URL = "";     // where staff sign in to MeetPoint (shown as a link when set)
+</script>
+
+<header>
+  <div class="bar">
+    <img src="logo.svg" alt="MeetPoint" width="160" height="34">
+    <span class="tag">Print</span>
+  </div>
+</header>
+
+<main>
+  <h1>MeetPoint Print</h1>
+  <p class="lead">The print station app for MeetPoint events: it receives a participant's badge when a phone scans the code and prints it on a Zebra label printer. Runs on Windows and macOS, and keeps itself up to date.</p>
+
+  <div class="notice" id="unsigned" hidden>
+    <strong>For MeetPoint staff and testing. Customers get signed builds.</strong>
+    <p>These builds are not signed yet, so Windows and macOS warn when you open them for the first time. The steps below get you past that warning once.</p>
+  </div>
+
+  <section class="card" aria-labelledby="dl-title">
+    <h2 id="dl-title">Download</h2>
+    <p class="meta" id="status" role="status" aria-live="polite">Looking for the newest version…</p>
+    <div id="error" class="error" hidden></div>
+    <div id="primary" class="buttons"></div>
+    <div id="others" class="others" hidden>
+      <h3>Other computers</h3>
+      <div id="others-buttons" class="buttons"></div>
+    </div>
+    <p class="sub" id="fallback" hidden style="margin-top:16px">
+      All versions: <a id="all-releases" href="#" rel="noopener">releases page</a>
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="install-title">
+    <h2 id="install-title">Install</h2>
+    <details id="os-win">
+      <summary>Windows</summary>
+      <ol>
+        <li>Download and run <strong>Setup.exe</strong>. It installs for your user only: no administrator rights needed.</li>
+        <li data-unsigned>Windows SmartScreen says <em>“Windows protected your PC”</em>: click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        <li>MeetPoint Print opens. Sign in, pick the event and name the station.</li>
+      </ol>
+    </details>
+    <details id="os-mac">
+      <summary>Mac (Apple silicon or Intel)</summary>
+      <ol>
+        <li>Pick the right file: <strong>Apple silicon</strong> (Apple menu → About This Mac shows “Chip: Apple M…”) or <strong>Intel</strong>.</li>
+        <li>Open the downloaded <strong>.pkg</strong> and follow the installer. The app goes to <em>Applications</em>.</li>
+        <li data-unsigned>macOS refuses to open it the first time: <strong>right-click the .pkg (and later the app) → Open → Open</strong>, or open <em>System Settings → Privacy &amp; Security</em> and press <strong>Open Anyway</strong>.</li>
+        <li data-unsigned>If macOS says the app is “damaged”, remove the download flag once in Terminal:
+          <div class="cmd"><code id="xattr-cmd">xattr -dr com.apple.quarantine "/Applications/MeetPoint Print.app"</code><button class="btn secondary small" type="button" id="copy-xattr">Copy</button></div>
+        </li>
+        <li>Connect the Zebra printer by USB. On first start the app can create the print queue for it (it asks for your Mac password through macOS).</li>
+      </ol>
+    </details>
+    <details id="os-zip">
+      <summary>Portable zip</summary>
+      <p>A zip with the app, without the installer: unpack it and run it. Updates still work only for an installed copy, so use the Setup file unless you have a reason not to.</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="start-title">
+    <h2 id="start-title">Sign in and pair</h2>
+    <ol>
+      <li>Open MeetPoint Print and sign in with your MeetPoint account.</li>
+      <li>Choose the event and give the station a name, for example “Reception 1”.</li>
+      <li>On the station screen, scan the code under <em>Link a phone</em> with the MeetPoint scan app. Scanned badges now print here.</li>
+    </ol>
+    <p id="signin-line" hidden>MeetPoint account: <a id="signin-link" href="#" rel="noopener">sign in</a>.</p>
+  </section>
+</main>
+
+<footer>
+  MeetPoint Print is built by MeetPoint. Questions: MeetPoint support.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var CACHE_KEY = "mp-print-release-" + CHANNEL;
+
+  // ---- page switches -------------------------------------------------------------------------------------------------------
+  if (UNSIGNED) { $("unsigned").hidden = false; }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-unsigned]"), function (el) { el.hidden = !UNSIGNED; });
+  $("all-releases").href = "https://github.com/" + REPO + "/releases";
+  if (SIGN_IN_URL) { $("signin-link").href = SIGN_IN_URL; $("signin-line").hidden = false; }
+
+  // ---- which computer is this ----------------------------------------------------------------------------------------------
+  // "win", "mac-arm" (Apple silicon), "mac-intel", "mac" (a Mac, architecture unknown: both Mac files are offered first) or "other".
+  function detectOs() {
+    // For testing the page: index.html?os=win | mac | mac-arm | mac-intel | other shows what that computer would see.
+    var forced = new URLSearchParams(location.search).get("os");
+    if (["win", "mac", "mac-arm", "mac-intel", "other"].indexOf(forced) !== -1) { return forced; }
+    var ua = navigator.userAgent || "";
+    var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/android|iphone|ipad|ipod|cros|linux/i.test(ua) && !/windows|macintosh/i.test(ua)) { return "other"; }
+    if (/iphone|ipad|ipod/i.test(ua)) { return "other"; }
+    if (/win/i.test(platform) || /windows/i.test(ua)) { return "win"; }
+    if (/mac/i.test(platform) || /macintosh/i.test(ua)) { return "mac"; }
+    return "other";
+  }
+
+  // Chromium can say "arm" or "x86"; Safari and Firefox always claim Intel, so there the architecture is not known.
+  function refineMac(os, done) {
+    if (os !== "mac" || new URLSearchParams(location.search).has("os") || !navigator.userAgentData || !navigator.userAgentData.getHighEntropyValues) { done(os); return; }
+    navigator.userAgentData.getHighEntropyValues(["architecture"]).then(function (v) {
+      done(v.architecture === "arm" ? "mac-arm" : v.architecture === "x86" ? "mac-intel" : "mac");
+    }, function () { done(os); });
+  }
+
+  // ---- the newest release of the channel ---------------------------------------------------------------------------------------
+  // Asset names: MeetPointPrint-win-<channel>-Setup.exe, MeetPointPrint-osx-arm64-<channel>-Setup.pkg,
+  // MeetPointPrint-osx-x64-<channel>-Setup.pkg and the matching ...-Portable.zip.
+  var TARGETS = {
+    win:       { label: "Windows",                    setup: "MeetPointPrint-win-" + CHANNEL + "-Setup.exe",           zip: "MeetPointPrint-win-" + CHANNEL + "-Portable.zip" },
+    "mac-arm": { label: "Mac, Apple silicon (M1–M4)", setup: "MeetPointPrint-osx-arm64-" + CHANNEL + "-Setup.pkg",     zip: "MeetPointPrint-osx-arm64-" + CHANNEL + "-Portable.zip" },
+    "mac-intel": { label: "Mac, Intel",               setup: "MeetPointPrint-osx-x64-" + CHANNEL + "-Setup.pkg",       zip: "MeetPointPrint-osx-x64-" + CHANNEL + "-Portable.zip" }
+  };
+
+  function pickRelease(releases) {
+    var wanted = Object.keys(TARGETS).map(function (k) { return TARGETS[k].setup; });
+    var candidates = releases.filter(function (r) {
+      if (r.draft) { return false; }
+      if (CHANNEL === "stable" && r.prerelease) { return false; }
+      return (r.assets || []).some(function (a) { return wanted.indexOf(a.name) !== -1; });
+    });
+    candidates.sort(function (a, b) { return new Date(b.published_at || b.created_at) - new Date(a.published_at || a.created_at); });
+    return candidates[0] || null;
+  }
+
+  function summarise(release) {
+    var links = {};
+    Object.keys(TARGETS).forEach(function (key) {
+      var t = TARGETS[key];
+      var setup = (release.assets || []).filter(function (a) { return a.name === t.setup; })[0];
+      var zip = (release.assets || []).filter(function (a) { return a.name === t.zip; })[0];
+      links[key] = { setup: setup && setup.browser_download_url, zip: zip && zip.browser_download_url };
+    });
+    return {
+      version: String(release.tag_name || "").replace(/^v/, ""),
+      date: release.published_at || release.created_at,
+      page: release.html_url,
+      links: links
+    };
+  }
+
+  // ---- drawing -------------------------------------------------------------------------------------------------------------------
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text) { e.textContent = text; }
+    return e;
+  }
+
+  function downloadBlock(key, info, primary) {
+    var t = TARGETS[key];
+    var box = el("div", { "class": "dl" });
+    if (info.links[key].setup) {
+      box.appendChild(el("a", { "class": "btn" + (primary ? "" : " secondary"), href: info.links[key].setup, download: "" }, "Download for " + t.label));
+    } else {
+      box.appendChild(el("span", { "class": "sub" }, t.label + ": not in this release"));
+    }
+    if (info.links[key].zip) {
+      var zip = el("a", { href: info.links[key].zip, download: "", "class": "sub" }, "or the portable zip");
+      box.appendChild(zip);
+    }
+    return box;
+  }
+
+  function order(os) {
+    var all = ["win", "mac-arm", "mac-intel"];
+    var first = os === "win" ? ["win"] : os === "mac-arm" ? ["mac-arm"] : os === "mac-intel" ? ["mac-intel"] : os === "mac" ? ["mac-arm", "mac-intel"] : [];
+    return { primary: first, others: all.filter(function (k) { return first.indexOf(k) === -1; }) };
+  }
+
+  function show(info, os, cached) {
+    var when = info.date ? new Date(info.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+    var status = $("status");
+    status.textContent = "";
+    status.appendChild(el("strong", {}, "Version " + info.version));
+    status.appendChild(document.createTextNode(when ? " · " + when + " · " : " · "));
+    status.appendChild(el("span", { "class": "badge" }, CHANNEL + " channel"));
+    if (info.page) {
+      status.appendChild(document.createTextNode(" · "));
+      status.appendChild(el("a", { href: info.page, rel: "noopener" }, "release notes"));
+    }
+    if (cached) { status.appendChild(document.createTextNode(" · (saved copy; could not reach GitHub)")); }
+
+    var o = order(os);
+    var primary = $("primary"); primary.textContent = "";
+    var others = $("others-buttons"); others.textContent = "";
+    if (o.primary.length === 0) {
+      status.appendChild(el("div", {}, "MeetPoint Print runs on Windows and macOS. Open this page on one of those computers, or pick a file below."));
+    }
+    o.primary.forEach(function (k) { primary.appendChild(downloadBlock(k, info, true)); });
+    o.others.forEach(function (k) { others.appendChild(downloadBlock(k, info, false)); });
+    $("others").hidden = o.others.length === 0;
+    $("fallback").hidden = false;
+    if (o.primary.length === 2) { status.appendChild(el("div", { "class": "sub" }, "Not sure which Mac you have? Apple menu → About This Mac: “Chip: Apple M…” is Apple silicon, “Processor: Intel” is Intel.")); }
+
+    // open the install steps that fit this computer
+    $(os === "win" ? "os-win" : os === "other" ? "os-win" : "os-mac").open = true;
+  }
+
+  function failed(message) {
+    $("status").textContent = "";
+    var box = $("error");
+    box.hidden = false;
+    box.textContent = message + " ";
+    box.appendChild(el("a", { href: "https://github.com/" + REPO + "/releases", rel: "noopener" }, "Open the releases page"));
+    box.appendChild(document.createTextNode(" and download the file for your computer from the newest release."));
+    $("fallback").hidden = true;
+    $("primary").appendChild(el("a", { "class": "btn", href: "https://github.com/" + REPO + "/releases" }, "Go to the releases page"));
+  }
+
+  // ---- go --------------------------------------------------------------------------------------------------------------------------------
+  refineMac(detectOs(), function (os) {
+    var url = "https://api.github.com/repos/" + REPO + "/releases?per_page=30";
+    var request = fetch(url, { headers: { "Accept": "application/vnd.github+json" } })
+      .then(function (r) {
+        if (!r.ok) { throw new Error(r.status === 403 || r.status === 429 ? "rate" : "http " + r.status); }
+        return r.json();
+      })
+      .then(function (releases) {
+        var release = pickRelease(releases);
+        if (!release) { throw new Error("none"); }
+        var info = summarise(release);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(info)); } catch (e) { /* private mode: no cache */ }
+        show(info, os, false);
+      });
+
+    request.catch(function (error) {
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) { saved = null; }
+      if (saved && saved.links) { show(saved, os, true); return; }
+      failed(error && error.message === "none"
+        ? "There is no " + CHANNEL + " release yet."
+        : error && error.message === "rate"
+          ? "GitHub is limiting requests from this network for a moment."
+          : "The newest version could not be looked up.");
+    });
+  });
+
+  // ---- copy the Terminal command -------------------------------------------------------------------------------------------
+  var copy = $("copy-xattr");
+  if (copy) {
+    copy.addEventListener("click", function () {
+      var text = $("xattr-cmd").textContent;
+      var done = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () { copy.textContent = "Select and copy"; }); }
+      else { copy.textContent = "Select and copy"; }
+    });
+  }
+})();
+</script>
+</body>
+</html>
