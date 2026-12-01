@@ -1,0 +1,5 @@
+manifest.json -text
+*.bin -text
+*.sig -text
+*.zip -text
+*.sha256 text eol=lf
